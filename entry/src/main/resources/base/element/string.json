@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "label"
+    },
+    {
+      "name": "permission_detect_gesture",
+      "value": "用于识别您的握持手势，以优化界面布局"
+    },
+    {
+      "name": "permission_activity_motion",
+      "value": "用于获取运动传感器数据，实现智感握姿功能"
+    }
+  ]
+}
