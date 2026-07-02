@@ -2,6 +2,9 @@
   "modelVersion": "6.1.1",
   "description": "Please describe the basic information.",
   "dependencies": {
+    "money_track": "file:./ohos_agcit/agcit_huawei_money_track_tool/money_track",
+    "bill_base": "file:./ohos_agcit/agcit_huawei_money_track_bill_manage/bill_base",
+    "bill_manage": "file:./ohos_agcit/agcit_huawei_money_track_bill_manage/bill_manage"
   },
   "devDependencies": {
     "@ohos/hypium": "1.0.25",

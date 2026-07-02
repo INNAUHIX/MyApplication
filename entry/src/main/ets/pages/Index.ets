@@ -3,6 +3,7 @@ import { HdsTabs, HdsTabsController, hdsMaterial } from '@kit.UIDesignKit';
 import { HomePage } from './HomePage';
 import { ProfilePage } from './ProfilePage';
 import { BannerDetail } from './BannerDetail';
+import { HomeView, BillDetailPage, BillByResourceView, StatisticsView } from 'money_track';
 import dataPreferences from '@ohos.data.preferences';
 
 @Entry
@@ -57,6 +58,14 @@ struct Index {
         bannerParam: param as Record<string, Object>,
         navPathStack: this.navPathStack
       })
+    } else if (name === 'MoneyTrackPage') {
+      HomeView()
+    } else if (name === 'BillDetailPage') {
+      BillDetailPage()
+    } else if (name === 'BillByResourcePage') {
+      BillByResourceView()
+    } else if (name === 'StatisticsPage') {
+      StatisticsView()
     }
   }
 

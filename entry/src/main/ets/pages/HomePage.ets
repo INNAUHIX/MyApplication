@@ -126,7 +126,7 @@ export struct HomePage {
           .width(this.cardWidth)
           .aspectRatio(16 / 9)
           .backgroundColor('#E0E0E0')
-          .borderRadius(12)
+          .borderRadius(20)
           .clip(true)
           .onClick(() => {
             const param: Record<string, Object> = { 'editMode': false, 'editIndex': -1 };
@@ -177,7 +177,7 @@ export struct HomePage {
               .width(this.cardWidth)
               .aspectRatio(16 / 9)
               .backgroundColor('#E0E0E0')
-              .borderRadius(12)
+              .borderRadius(20)
               .clip(true)
               .onClick(() => {
                 const param: Record<string, Object> = { 'editMode': true, 'editIndex': index };
@@ -212,9 +212,9 @@ export struct HomePage {
           .layoutWeight(1)
           .aspectRatio(1.0)
           .backgroundColor(Color.White)
-          .borderRadius(12)
+          .borderRadius(20)
           .onClick(() => {
-            // TODO: 跳转到账单记录页面
+            this.navPathStack.pushPath({ name: 'MoneyTrackPage', param: null });
           })
 
           // 体重记录
@@ -230,7 +230,7 @@ export struct HomePage {
           .layoutWeight(1)
           .aspectRatio(1.0)
           .backgroundColor(Color.White)
-          .borderRadius(12)
+          .borderRadius(20)
           .onClick(() => {
             // TODO: 跳转到体重记录页面
           })
@@ -245,13 +245,13 @@ export struct HomePage {
 
       // 右下角快速添加按钮
       Button() {
-        Text('+')
+        SymbolGlyph($r('sys.symbol.plus'))
           .fontSize(28)
-          .fontColor(Color.White)
+          .fontColor([Color.White])
       }
-      .width(52)
-      .height(52)
-      .borderRadius(26)
+      .width(60)
+      .height(60)
+      .borderRadius(30)
       .backgroundColor('#007AFF')
       .position({ bottom: 80, right: 16 })
       .onClick(() => {

@@ -32,7 +32,7 @@
     ],
     "buildModeSet": [
       {
-        "name": "debug",
+        "name": "debug"
       },
       {
         "name": "release"
@@ -51,6 +51,18 @@
           ]
         }
       ]
+    },
+    {
+      "name": "money_track",
+      "srcPath": "./ohos_agcit/agcit_huawei_money_track_tool/money_track"
+    },
+    {
+      "name": "bill_base",
+      "srcPath": "./ohos_agcit/agcit_huawei_money_track_bill_manage/bill_base"
+    },
+    {
+      "name": "bill_manage",
+      "srcPath": "./ohos_agcit/agcit_huawei_money_track_bill_manage/bill_manage"
     }
   ]
 }
