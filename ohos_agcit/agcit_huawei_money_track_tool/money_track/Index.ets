@@ -22,3 +22,7 @@ export {
   StatisticsView,
   buildStatisticsView,
 } from './src/main/ets/views/StatisticsView';
+
+export {
+  BillCard,
+} from './src/main/ets/components/BillCard';

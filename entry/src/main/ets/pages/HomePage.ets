@@ -20,13 +20,12 @@ interface PetCard {
 export struct HomePage {
   navPathStack: NavPathStack = new NavPathStack();
 
-  // ── 状态管理：双向绑定 AppStorage + @Watch 触发渲染 ──
-  @StorageLink('petInfo') @Watch('onPetInfoChange') petInfo: string = '';
+  // ── 状态管理：从 AppStorage 读取宠物数据，@Watch 监听变化触发重新解析 ──
+  @StorageLink('petInfo') petInfo: string = '';                     // 旧单宠模式（保留以兼容 BannerDetail）
 
-  @StorageLink('petList') @Watch('onPetListChange') petListStr: string = '[]';
+  @StorageLink('petList') @Watch('onPetListChange') petListStr: string = '[]';  // 多宠列表 JSON 字符串
 
-  @State savedImagePath: string = '';
-  @State petList: PetCard[] = [];
+  @State petList: PetCard[] = [];                                   // 解析后的多宠数组
 
   // ── 布局参数 ──
   @State cardWidth: number = 358;
@@ -35,36 +34,27 @@ export struct HomePage {
   // ══════════════════════════════════════════════════════════
   // 生命周期 & 回调（稳定代码）
   // ══════════════════════════════════════════════════════════
+  /**
+   * 组件即将出现回调 — 初始化解析宠物列表 & 计算自适应布局宽
+   */
   aboutToAppear(): void {
-    this.parsePetInfo();
     this.parsePetList();
     this.calculateCardWidth();
   }
 
-  onPetInfoChange(): void {
-    this.parsePetInfo();
-  }
-
+  /**
+   * 多宠列表变化监听 — 重新解析 petListStr JSON 并更新 petList
+   */
   onPetListChange(): void {
     this.parsePetList();
   }
 
   // ══════════════════════════════════════════════════════════
-  // 数据解析方法（稳定代码）
+  // 数据解析方法
   // ══════════════════════════════════════════════════════════
-  private parsePetInfo(): void {
-    if (!this.petInfo) {
-      this.savedImagePath = '';
-      return;
-    }
-    try {
-      const saved: Record<string, string> = JSON.parse(this.petInfo);
-      this.savedImagePath = saved['imagePath'] || '';
-    } catch {
-      this.savedImagePath = '';
-    }
-  }
-
+  /**
+   * 解析多宠列表 JSON → petList 数组（用于 UI 渲染）
+   */
   private parsePetList(): void {
     try {
       const list: PetCard[] = JSON.parse(this.petListStr);
@@ -197,7 +187,7 @@ export struct HomePage {
           .cachedCount(3)
         }
 
-        // ── 功能区卡片：账单记录 & 体重记录 ──
+        // ── 功能区：账单记录 & 体重记录 ──
         Row({ space: 12 }) {
           // 账单记录
           Stack() {
@@ -238,6 +228,30 @@ export struct HomePage {
         .width(this.bannerWidth)
         .alignItems(VerticalAlign.Center)
         .justifyContent(FlexAlign.SpaceBetween)
+
+        // ── 记账本（独立卡片，和体重记录一样大） ──
+        Row({ space: 12 }) {
+          Stack() {
+            Text('记账本')
+              .fontSize(14)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#333')
+              .padding({ top: 16, left: 16 })
+              .alignSelf(ItemAlign.Start)
+          }
+          .layoutWeight(1)
+          .aspectRatio(1.0)
+          .backgroundColor(Color.White)
+          .borderRadius(20)
+          .alignContent(Alignment.TopStart)
+          .onClick(() => {
+            this.navPathStack.pushPath({ name: 'AccountBookEntry', param: null });
+          })
+          Blank()
+            .layoutWeight(1)
+        }
+        .width(this.bannerWidth)
+        .margin({ top: 12 })
 
       }
       .width('100%')

@@ -62,26 +62,31 @@ export struct BillCard {
   build() {
     Column() {
       Column() {
-        Row() {
-          Text() {
-            Span(this.dateLabel);
-          }
-          .cardHeaderStyle(this.headerFontSize, this.headerFontColor)
-          .layoutWeight(1);
-
-          if (this.showSummary) {
+        // 蓝色容器：包裹日期和收支摘要，从红色容器顶部延伸至第一张账单卡片
+        Column() {
+          Row() {
             Text() {
-              Span('收：');
-              Span(this.totalIncome.toFixed(2));
-              Span(' ').letterSpacing(6);
-              Span('支: ');
-              Span(this.totalExpense.toFixed(2));
-            }.cardHeaderStyle(this.headerFontSize, this.headerFontColor);
+              Span(this.dateLabel);
+            }
+            .cardHeaderStyle(this.headerFontSize, this.headerFontColor)
+            .layoutWeight(1);
+
+            if (this.showSummary) {
+              Text() {
+                Span('收：');
+                Span(this.totalIncome.toFixed(2));
+                Span(' ').letterSpacing(6);
+                Span('支: ');
+                Span(this.totalExpense.toFixed(2));
+              }.cardHeaderStyle(this.headerFontSize, this.headerFontColor);
+            }
           }
+          .width('100%')
+          .justifyContent(FlexAlign.SpaceBetween);
         }
-        .margin({ bottom: 16 })
         .width('100%')
-        .justifyContent(FlexAlign.SpaceBetween);
+        .backgroundColor('#4A90D9')
+        .padding({ top: 12, bottom: 16 });
 
         if (this.card.list.length) {
           List() {
@@ -112,11 +117,6 @@ export struct BillCard {
               }
             }, (item: BillCardItem) => item.transactionId.toString());
           }
-          .divider({
-            strokeWidth: 0.5,
-            color: this.dividerColor,
-            startMargin: 40,
-          });
         } else {
           Column() {
             Image($r('app.media.ic_empty_asset_bill'))
@@ -130,11 +130,11 @@ export struct BillCard {
         }
       }
       .alignItems(HorizontalAlign.Start)
-      .margin({ bottom: 16 })
       .backgroundColor(this.cardBgColor)
       .borderRadius(16)
+      .clip(true)
       .width('100%')
-      .padding(12);
+      .padding({ bottom: 12 });
     };
 
   }

@@ -5,6 +5,10 @@
   "main": "",
   "author": "",
   "license": "",
-  "dependencies": {}
+  "dependencies": {
+    "money_track": "file:../ohos_agcit/agcit_huawei_money_track_tool/money_track",
+    "bill_manage": "file:../ohos_agcit/agcit_huawei_money_track_bill_manage/bill_manage",
+    "bill_base": "file:../ohos_agcit/agcit_huawei_money_track_bill_manage/bill_base"
+  }
 }
 
