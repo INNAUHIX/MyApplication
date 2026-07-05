@@ -12,7 +12,7 @@ export struct BillCard {
   @Param
   card: DailyBillGroupModel = new DailyBillGroupModel();
   @Param
-  cardBgColor: ResourceColor = '#ffffff';
+  cardBgColor: ResourceColor = Color.Red;
   @Param
   showSummary: boolean = true;
   @Param
